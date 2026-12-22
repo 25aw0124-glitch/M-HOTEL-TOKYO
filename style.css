@@ -1,0 +1,1820 @@
+@charset "UTF-8";
+
+/* ========== 基本設定 ========== */
+/* 角の形：枠・写真・ボタンはすべて直角。丸くするのは点や丸いアイコンなど、もともと円形のものだけ */
+:root {
+  --green: #244734;
+  --orange: #e0613a;
+  --hover: #d95d39;
+  --text: #2f2f2f;
+  --text-sub: #4a4a4a;
+  --bg: #f8f7f3;
+  --bg-beige: #f3efea;
+  --photo: #dcd9d2;        /* 写真が入るまでの仮の色 */
+  --photo-dark: #a5a29b;   /* 白文字が乗る写真の仮の色 */
+  --serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --en: "Cormorant", "Times New Roman", serif;
+  --header-h: 100px;
+}
+
+/* 言語ごとのフォント（日本語フォントにない文字を補う） */
+html:lang(en),
+html:lang(vi) {
+  --serif: "Noto Serif", "Noto Serif JP", serif;
+  --sans: "Noto Sans", "Noto Sans JP", sans-serif;
+}
+
+html:lang(zh-Hant) {
+  --serif: "Noto Serif TC", "Noto Serif JP", serif;
+  --sans: "Noto Sans TC", "Noto Sans JP", sans-serif;
+}
+
+html:lang(ko) {
+  --serif: "Noto Serif KR", "Noto Serif JP", serif;
+  --sans: "Noto Sans KR", "Noto Sans JP", sans-serif;
+}
+
+html:lang(th) {
+  --serif: "Noto Serif Thai", "Noto Serif", "Noto Serif JP", serif;
+  --sans: "Noto Sans Thai", "Noto Sans", "Noto Sans JP", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  -webkit-text-size-adjust: 100%;
+}
+
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; transition: opacity 0.3s; }
+a:hover { opacity: 0.7; }
+button { border: 0; border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* メニューのホバー（ヘッダー・フッター共通） */
+.header__list a,
+.lang__btn,
+.lang__menu a,
+.footer__list a,
+.footer__bottom a { transition: color 0.3s; }
+
+.header__list a:hover,
+.lang__btn:hover,
+.lang__menu a:hover,
+.footer__list a:hover,
+.footer__bottom a:hover {
+  color: var(--hover);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  opacity: 1;
+}
+
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+.container {
+  width: calc(100% - 200px);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* 写真エリア（今は空白） */
+.photo { background: var(--photo); overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 見出し */
+.heading { position: relative; }
+
+.heading__en {
+  position: absolute;
+  bottom: 50%;
+  left: 37px;
+  margin-bottom: -24px;
+  color: var(--orange);
+  font-family: var(--en);
+  font-size: 132px;
+  font-weight: 300;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.heading__ja {
+  position: relative;
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 69px;
+}
+
+.lead {
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 46px;
+}
+
+.text {
+  color: var(--text-sub);
+  line-height: 57px;
+}
+
+/* ========== ヘッダー ========== */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 50px 0 43px;
+  background: rgba(243, 240, 233, 0.75);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.04);
+  color: var(--green);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.header__logo img { width: 120px; height: auto; }
+
+/* LOGO画像は淡いグレーなので、表示するときは少し濃くする（ヘッダー・メニュー・フッター共通） */
+.header__logo img,
+.header__nav-logo img,
+.footer__logo img { filter: brightness(0.62) contrast(1.1); }
+
+.header__toggle { display: none; }
+
+.header__nav-logo { display: none; }
+
+.header__nav { display: flex; align-items: center; }
+
+.header__list { display: flex; gap: 53px; margin-right: 53px; }
+
+.lang { position: relative; margin-right: 23px; }
+
+.lang__btn { display: flex; align-items: center; gap: 13px; white-space: nowrap; }
+
+.lang__arrow {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.3s;
+}
+
+.lang__btn[aria-expanded="true"] .lang__arrow { transform: rotate(180deg); }
+
+.lang__menu {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  width: 150px;
+  padding: 8px 0;
+  background: var(--bg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transform: translateX(-50%);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.lang__btn[aria-expanded="true"] + .lang__menu { visibility: visible; opacity: 1; }
+
+.lang__menu a { display: block; padding: 10px 20px; }
+
+/* スマートフォン・タブレット用の言語選択（PCでは非表示） */
+.lang--sp { display: none; }
+
+.header__reserve {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  width: 150px;
+  height: 50px;
+  background: var(--green);
+  color: #fff;
+  font-size: 23px;
+  font-weight: 400;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.header__reserve:hover {
+  background: var(--hover);
+  color: #f3f0e9;
+  opacity: 1;
+}
+
+/* ========== メインビジュアル ========== */
+.hero {
+  position: relative;
+  min-height: min(113.2vw, 1630px);
+  color: #fff;
+}
+
+.hero__photo { position: absolute; inset: 0; background: var(--photo-dark); }
+.hero__copy, .hero__text { text-shadow: 0 1px 12px rgba(0,0,0,0.35); }
+.hero__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.08) 45%, rgba(0,0,0,0.32) 100%); pointer-events: none; }
+
+/* 客室の写真：最初の画面いっぱいに表示し、街の写真へゆっくり入れ替える */
+.hero__room { position: absolute; inset: 0; opacity: 1; transition: opacity 1.8s ease; pointer-events: none; }
+.hero__room-photo { position: sticky; top: 0; height: 100vh; height: 100svh; max-height: 100%; }
+.hero__room-photo img { object-position: 40% 60%; }
+.hero__room-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.22) 45%, rgba(0,0,0,0) 75%),
+    linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.3) 100%);
+}
+.hero.is-town .hero__room { opacity: 0; }
+
+.hero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: calc(100% - 200px);
+  max-width: 1240px;
+  min-height: min(113.2vw, 1630px);
+  margin: 0 auto;
+  /* 上の余白と見出しの高さ（下の説明文を最初の画面の外へ出す計算に使う。見出しは少し低めに見積もる） */
+  --hero-pt: min(26.5vw, 382px);
+  --hero-copy-h: 150px;
+  padding: var(--hero-pt) 0 min(16vw, 230px);
+}
+
+.hero__title {
+  font-size: 55px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 80px;
+}
+
+.hero__sub {
+  margin-top: 14px;
+  font-size: 27px;
+  letter-spacing: 0;
+  line-height: 40px;
+}
+
+/* 説明文は「下へスクロール」の矢印と重ならないよう、必ず最初の画面より下から始める */
+.hero__text {
+  width: 500px;
+  max-width: 100%;
+  margin: max(0px, calc(100vh + 24px - var(--hero-pt) - var(--hero-copy-h))) auto 0;
+  margin: max(0px, calc(100svh + 24px - var(--hero-pt) - var(--hero-copy-h))) auto 0;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 57px;
+}
+
+/* 下へスクロールの矢印（最初の画面の下に表示し、ふわふわ動かす） */
+.hero__scroll {
+  position: absolute;
+  /* 最初の画面の下端。メインビジュアルが画面より低いときはその下端 */
+  top: min(calc(100vh - 90px), calc(100% - 90px));
+  top: min(calc(100svh - 90px), calc(100% - 90px));
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  color: #fff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+  animation: hero-float 2s ease-in-out infinite;
+}
+
+.hero__scroll:hover { opacity: 0.7; }
+
+.hero__scroll svg {
+  width: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(12px); }
+}
+
+/* ========== ABOUT ========== */
+.about { padding-top: 173px; }
+
+.about__body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 60px;
+  margin-top: 27px;
+}
+
+.about__text { flex: 1; max-width: 625px; padding-top: 11px; }
+.about__text .text { margin-top: 40px; }
+
+.about__photo { flex: none; width: 44.4%; aspect-ratio: 550 / 350; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 55px;
+}
+
+.features__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 33px;
+  min-height: 150px;
+  padding: 29px 8px 6px;
+  color: var(--green);
+  line-height: 32px;
+  text-align: center;
+}
+
+.features__item + .features__item { border-left: 3px solid #6f8a7c; }
+
+/* 最寄り駅は2つを1行ずつ並べる */
+.features__stations > span { display: block; }
+
+/* 「選ばれる4つのポイント」と途中の改行はスマートフォンだけ */
+.features__title,
+.sp-br { display: none; }
+
+/* ========== AREA GUIDE ========== */
+.area { padding-top: 174px; }
+.area .lead { margin-top: 37px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  margin-top: 33px;
+}
+
+.card {
+  overflow: hidden;
+  background: var(--bg-beige);
+}
+
+.card__link { display: block; height: 100%; }
+
+
+
+.card__photo { aspect-ratio: 280 / 200; }
+
+.card__body { padding: 15px 22px 28px; }
+
+.card__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 37px;
+  white-space: nowrap;
+}
+
+.card__text {
+  margin-top: 14px;
+  color: var(--text-sub);
+  line-height: 34px;
+}
+
+/* ========== ROOMS ========== */
+.rooms { padding-top: 176px; }
+.rooms .lead { margin-top: 37px; }
+
+.rooms__band {
+  margin-top: 33px;
+  padding: 50px 0;
+  background: var(--bg-beige);
+}
+
+.rooms__body { display: flex; align-items: center; gap: 64px; }
+
+.rooms__photo {
+  flex: none;
+  width: 48.4%;
+  height: clamp(290px, calc(100vh - var(--header-h) - 300px), 450px);
+  height: clamp(290px, calc(100svh - var(--header-h) - 300px), 450px);
+}
+
+.rooms__text { flex: 1; max-width: 572px; padding-top: 78px; }
+
+.more {
+  display: block;
+  width: fit-content;
+  margin: 46px 10px 0 auto;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 57px;
+}
+
+.more span { margin-left: 18px; font-weight: 500; }
+
+.rooms__btn { display: none; }
+
+/* 画面の高さが低いPCでは、ABOUT・客室を1画面に収めるため詰める */
+@media (min-width: 1280px) and (max-height: 800px) {
+  .about__body { margin-top: 20px; }
+  .about__text .text { margin-top: 24px; }
+  .about__photo { aspect-ratio: auto; height: 300px; }
+  .text { line-height: 46px; }
+  .features { margin-top: 32px; }
+  .features__item { gap: 24px; min-height: 130px; padding-top: 20px; }
+  .rooms .lead { margin-top: 24px; }
+  .rooms__band { margin-top: 24px; padding: 40px 0; }
+  .rooms__text { padding-top: 0; }
+  .rooms__text .text { line-height: 39px; }
+  .more { margin-top: 24px; }
+}
+
+/* ========== RESERVATION ========== */
+.reservation {
+  position: relative;
+  height: clamp(520px, calc(100vh - var(--header-h)), 650px);
+  height: clamp(520px, calc(100svh - var(--header-h)), 650px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* 文字とボタンを上下中央に */
+  color: #fff;
+  text-align: center;
+}
+
+.reservation__photo { position: absolute; inset: 0; background: var(--photo-dark); }
+/* 白い文字が読めるよう、写真を少し暗くする */
+.reservation__photo::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.12); pointer-events: none; }
+.reservation__inner { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 2px 18px rgba(0, 0, 0, 0.45); }
+
+.reservation__inner { position: relative; padding: 0 20px; }
+
+.reservation__en { font-size: 27px; letter-spacing: 0.02em; line-height: 41px; }
+
+.reservation__title {
+  margin-top: 26px;
+  font-size: 55px;
+  font-weight: 600;
+  line-height: 82px;
+  text-indent: 0.4em;
+}
+
+.reservation__sub {
+  margin-top: 24px;
+  font-size: 27px;
+  line-height: 41px;
+  text-indent: 0.4em;
+}
+
+.reservation__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 31px;
+  width: 500px;
+  max-width: 100%;
+  height: 80px;
+  margin: 100px auto 0;
+  background: var(--green);
+  font-family: var(--sans);
+  font-size: 27px;
+  white-space: nowrap;
+}
+
+.reservation__btn:hover { opacity: 0.85; }
+
+.reservation__calendar {
+  flex: none;
+  width: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+/* ========== F&Q ========== */
+.faq { padding: calc(var(--header-h) + 100px) 0 130px; }
+
+.faq__inner {
+  width: calc(100% - 200px);
+  max-width: 1200px;
+  margin: 0 auto;
+  letter-spacing: 0;
+}
+
+.faq__title { margin-bottom: 65px; font-size: 27px; font-weight: 600; line-height: 46px; }
+
+.faq__group { max-width: 600px; margin: 0 auto; }
+.faq__group + .faq__group { margin-top: 66px; }
+
+.faq__heading { margin-bottom: 36px; font-size: 23px; font-weight: 600; line-height: 34px; }
+
+.faq__item + .faq__item { margin-top: 20px; }
+
+.faq__question {
+  background: var(--bg-beige);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 50px;
+  padding: 10px 20px;
+  line-height: 32px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq__question::-webkit-details-marker { display: none; }
+
+/* 丸い矢印 */
+.faq__question::after {
+  content: "";
+  flex: none;
+  width: 30px;
+  height: 30px;
+  background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%23f3f0e9' stroke-width='1.8'%3E%3Cpath d='M15 8v14M9 16l6 6 6-6'/%3E%3C/svg%3E") center / 100% no-repeat;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.faq__item[open] .faq__question::after { transform: rotate(180deg); }
+
+.faq__answer { padding: 16px 20px 4px; color: var(--text-sub); line-height: 34px; }
+
+/* ========== アクセス ========== */
+.page-photo { height: min(55.6vw, 800px, 100vh); height: min(55.6vw, 800px, 100svh); }
+/* アクセスの写真：切り取るときは上（街並み）を優先して残す */
+/* 客室の写真：切り取るときは花瓶が残るように */
+.page-photo--rooms img,
+.rooms__photo img { object-position: 62% 70%; }
+.page-photo--access img { object-position: 50% 0; transform: scale(1.15); transform-origin: 50% 0; }
+
+.heading-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 90px;
+}
+
+.heading--long .heading__en { font-size: min(132px, 9.1vw); }
+
+.heading-row__text {
+  position: relative;
+  top: -10px;
+  color: var(--text-sub);
+  font-size: 23px;
+  line-height: 34px;
+}
+
+.access { padding-bottom: 70px; }
+.access__intro { padding-top: 93px; }
+.access__section { padding-top: 162px; }
+
+/* ホテルの所在地 */
+.location { margin-top: 67px; background: var(--bg-beige); }
+
+.location__inner { display: flex; justify-content: space-between; }
+
+.location__text { padding: 66px 0 40px 10px; }
+
+.location__title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 37px;
+  font-weight: 500;
+  line-height: 53px;
+}
+
+.location__name { margin: 34px 0 0 42px; font-size: 27px; font-weight: 700; line-height: 41px; }
+.location__address { margin: 18px 0 0 42px; font-size: 21px; line-height: 34px; }
+
+.location__map { flex: none; width: 43.1%; height: 400px; }
+.location__map iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* 道順 */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 50px;
+  margin-top: 68px;
+  list-style: none;
+}
+
+.step { position: relative; }
+.step__card { height: 100%; }
+.step__text { padding: 22px 6px 18px 22px; line-height: 34px; color: var(--text-sub); }
+
+.step__arrow { position: absolute; top: 131px; left: calc(100% + 5px); max-width: none; }
+
+/* 飲食店・買い物 */
+.shops {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+  max-width: 1200px;
+  margin: 67px auto 0;
+}
+
+.shop { display: block; height: 100%; box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25); }
+.shop .card__photo { aspect-ratio: 360 / 200; }
+
+.shop__body { position: relative; padding: 20px 22px 18px; line-height: 34px; }
+.shop__name { font-size: inherit; font-weight: 700; }
+.shop__kind { margin-top: 12px; }
+.shop__time { display: flex; align-items: center; gap: 9px; margin-top: 10px; }
+.shop__arrow { position: absolute; right: 26px; bottom: 18px; }
+
+/* 夜の楽しみ */
+.night {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 69px;
+  padding: 50px 45px 50px 41px;
+  background: var(--bg-beige);
+}
+
+.night__photo { flex: 0 1 450px; height: 250px; }
+
+.night__list { flex: 0 0 640px; }
+
+.night__item {
+  display: grid;
+  grid-template-columns: 30px 244px 1fr 30px;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 90px;
+}
+
+.night__name { padding-left: 8px; font-size: 27px; font-weight: 500; white-space: nowrap; }
+.night__text { color: var(--text-sub); line-height: 34px; }
+
+/* 周辺の交通 */
+.transport {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px 20px;
+  margin-top: 67px;
+}
+
+.transport__item { display: flex; height: 100%; }
+.transport__photo { flex: none; width: 43.4%; aspect-ratio: 265 / 147; }
+.transport__body { position: relative; flex: 1; }
+
+.transport__name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 45px;
+  padding: 0 0 9px 14px;
+  border-bottom: 3px solid #8ea498;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.transport__name svg {
+  flex: none;
+  width: 30px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.transport__text { padding: 15px 58px 0 19px; color: var(--text-sub); line-height: 34px; }
+.transport__arrow { position: absolute; right: 20px; bottom: 0; }
+
+/* 観光地 */
+.sight-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.sight-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.sight-nav { display: flex; gap: 12px; }
+
+.sight-nav__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transition: opacity 0.3s;
+}
+
+.sight-nav__btn img { width: 36px; height: 36px; }
+.sight-nav__btn--prev img { transform: rotate(180deg); }
+.sight-nav__btn:hover:not(:disabled) { opacity: 0.7; }
+.sight-nav__btn:disabled { opacity: 0.25; cursor: default; }
+
+.sight-filter__btn {
+  min-width: 140px;
+  height: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--green);
+  color: var(--green);
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.sight-filter__btn:hover { border-color: var(--hover); color: var(--hover); }
+
+.sight-filter__btn[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: #f3f0e9;
+}
+
+.sights {
+  display: flex;
+  gap: 50px;
+  margin-top: 40px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.sights::-webkit-scrollbar { display: none; }
+
+.sights > li { flex: 0 0 calc((100% - 150px) / 4); scroll-snap-align: start; }
+
+.sights .card[hidden] { display: none; }
+
+/* 観光地の写真クレジット（小さく、開いたときだけ一覧を表示） */
+.sight-credits {
+  margin: 8px 0 72px;
+  color: var(--text-sub);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.sight-credits summary { width: fit-content; cursor: pointer; }
+.sight-credits summary:hover { color: var(--orange); }
+.sight-credits p { margin-top: 8px; }
+.sight-credits ul { margin-top: 4px; padding-left: 1.2em; }
+.sight-credits a { text-decoration: underline; text-underline-offset: 2px; }
+.sight-credits a:hover { color: var(--orange); }
+
+/* 縦スクロールの間は段落を固定し、カードだけ横に動かす（JSで .is-pinned を付ける） */
+.sightseeing.is-pinned .sightseeing__inner {
+  position: sticky;
+  top: var(--header-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(100vh - var(--header-h));
+  height: calc(100svh - var(--header-h));
+}
+
+.sightseeing.is-pinned .sights { overflow-x: hidden; scroll-snap-type: none; }
+
+.sight__link { display: block; height: 100%; }
+
+.sight__body { padding: 16px 4px 14px 22px; line-height: 34px; }
+.sight__body p { letter-spacing: 0.06em; }
+.sight__name { margin-bottom: 10px; font-size: inherit; font-weight: 600; }
+
+/* 画面の高さが低いPCでは、観光地の段落が1画面に収まるよう間隔を詰める（英語など文章が長い言語向け） */
+@media (min-width: 1280px) and (max-height: 800px) {
+  .sight-bar { margin-top: 32px; }
+  .sights { margin-top: 24px; }
+}
+
+/* ========== 客室紹介 ========== */
+.rooms-page { padding: 93px 0 0; }
+
+/* 客室タイプの切り替え：押せることが分かるように、案内文・部屋番号・影・矢印を付ける */
+.room-tabs__lead {
+  margin-top: 64px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 30px;
+  text-align: center;
+}
+
+.room-tabs {
+  display: flex;
+  gap: 16px;
+  width: 560px;
+  max-width: 100%;
+  margin: 8px auto 22px;
+}
+
+.room-tabs__btn {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: 66px;
+  padding: 6px 22px;
+  border: 1px solid var(--green);
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(36, 71, 52, 0.2);
+  color: var(--green);
+  text-align: left;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.room-tabs__text { min-width: 0; }
+.room-tabs__name { display: block; font-size: 23px; font-weight: 600; line-height: 30px; }
+.room-tabs__nums { display: block; font-family: var(--sans); font-size: 14px; letter-spacing: 0.04em; line-height: 20px; }
+
+/* 選んでいない方は「>」、選んでいる方は「✓」 */
+.room-tabs__icon {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-right: 4px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+.room-tabs__btn[aria-selected="true"] { background: var(--green); box-shadow: none; color: #f3f0e9; cursor: default; }
+
+.room-tabs__btn[aria-selected="true"] .room-tabs__icon {
+  width: 9px;
+  height: 17px;
+  margin-top: -6px;
+  border-width: 0 2px 2px 0;
+}
+
+/* 選んでいる客室が下に表示されていることを示す三角 */
+.room-tabs__btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -11px;
+  border: 11px solid transparent;
+  border-top-color: var(--green);
+  border-bottom: 0;
+}
+
+@media (hover: hover) {
+  .room-tabs__btn[aria-selected="false"]:hover {
+    background: #e6ece6;
+    box-shadow: 0 8px 18px rgba(36, 71, 52, 0.28);
+    transform: translateY(-2px);
+  }
+}
+
+.room {
+  display: grid;
+  grid-template-columns: 40fr 60fr;
+  /* タブと客室が1画面に収まる高さ（タブ分 108px） */
+  /* 文字が多いときは内容に合わせて伸びる（写真がはみ出さないように） */
+  min-height: clamp(480px, calc(100vh - var(--header-h) - 128px), 650px);
+  min-height: clamp(480px, calc(100svh - var(--header-h) - 128px), 650px);
+  background: var(--bg-beige);
+}
+
+.room .slider { margin-right: max(100px, calc((100vw - 1240px) / 2)); }
+
+.room[hidden] { display: none; }
+
+.room__media { position: relative; display: grid; }
+
+/* 写真の前後の矢印・規格のアイコンはスマートフォンだけ */
+.room__arrow,
+.room__spec-icon,
+.shops__arrow,
+.location__btn { display: none; }
+
+.room__text {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 40px 40px max(100px, calc((100vw - 1240px) / 2));
+}
+
+.room__name { font-size: 32px; font-weight: 700; line-height: 48px; }
+
+.room__en {
+  margin-top: 16px;
+  color: var(--hover);
+  font-family: "Montserrat", var(--sans);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 34px;
+}
+
+.room__spec {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  row-gap: 8px;
+  margin: 16px 0 20px;
+  line-height: 34px;
+}
+
+.room__spec dd { padding-left: 18px; border-left: 2px solid var(--text); line-height: 34px; }
+
+/* 寝具を1種類ずつ改行して表示（途中で折り返さない） */
+.room__bed { display: block; line-height: 27px; white-space: nowrap; }
+
+/* 寝具の数の補足 */
+.room__note { margin: -8px 0 20px; color: var(--text-sub); font-size: 14px; line-height: 22px; }
+
+/* 部屋番号を選んで予約（Airbnb） */
+.room-book { margin-top: auto; }
+
+.room-book__label { color: var(--text-sub); font-family: var(--sans); font-size: 15px; letter-spacing: 0.08em; line-height: 25px; }
+
+.room-book__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 88px));
+  gap: 8px;
+  margin-top: 8px;
+  list-style: none;
+}
+
+/* 部屋番号：押すと写真が切り替わる（選択中は塗りつぶし） */
+.room-book__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--green);
+  background: transparent;
+  color: var(--green);
+  font-family: "Montserrat", var(--sans);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.room-book__btn:hover { background: rgba(36, 71, 52, 0.08); }
+.room-book__btn[aria-pressed="true"] { background: var(--green); color: #f3f0e9; }
+
+/* 選んだ部屋の予約ボタン（Airbnb） */
+.room-book__reserve {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+  height: 52px;
+  margin-top: 16px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  transition: background-color 0.3s;
+}
+
+.room-book__reserve:hover { background: #c9532f; opacity: 1; }
+.room-book__reserve img { width: 16px; height: 16px; filter: brightness(0) invert(1); }
+.room-book__reserve-num { font-family: "Montserrat", var(--sans); font-weight: 600; }
+.room-book__reserve-num::after { content: "｜"; margin-left: 10px; opacity: 0.6; font-weight: 400; }
+
+.room-book__all {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--green);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 25px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.room-book__all:hover { color: var(--hover); opacity: 1; }
+
+/* 客室の評価（見出し横） */
+.rooms-rating {
+  margin-top: 6px;
+  color: var(--green);
+  font-family: var(--sans);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  line-height: 25px;
+}
+
+.rooms-rating__star { margin-right: 6px; color: var(--orange); }
+.rooms-rating__sep { margin: 0 8px; color: var(--text-sub); }
+
+/* 設備・アメニティの補足 */
+.amenities__more { margin-top: 20px; color: var(--text-sub); font-size: 16px; line-height: 30px; }
+
+/* 画面の高さが低いときは行間を詰めて、1画面に収める */
+@media (min-width: 1280px) and (max-height: 800px) {
+  .room__text { padding-top: 14px; padding-bottom: 16px; }
+  .room__en { margin-top: 8px; }
+  .room__spec { row-gap: 6px; margin: 12px 0 16px; }
+  .room-book__list { margin-top: 6px; }
+  .room-book__btn { height: 38px; }
+  .room-book__reserve { height: 40px; margin-top: 10px; }
+  .room-book__all { margin-top: 6px; }
+}
+
+/* スライダー */
+.slider { position: relative; overflow: hidden; background: var(--photo); }
+
+.slider__track { display: flex; height: 100%; transition: transform 0.6s ease; }
+
+.slider__slide { flex: 0 0 100%; }
+.slider__slide .photo { position: relative; height: 100%; }
+/* 写真の縦横比で枠が伸びないよう、枠いっぱいに重ねて表示 */
+.slider__slide .photo img { position: absolute; inset: 0; }
+/* 縦長の写真は全体を表示（左右は背景色） */
+.photo--portrait img,
+.photo--whole img { object-fit: contain; }
+.photo--portrait,
+.photo--whole { background: var(--bg-beige) !important; }
+/* 写真がまだない部屋 */
+.slider__empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-sub); font-family: var(--sans); font-size: 17px; letter-spacing: 0.1em; }
+.slider__empty[hidden] { display: none; }
+.room__media.is-single .room__arrow { display: none; }
+.slider__slide:nth-child(even) .photo { background: #d3d0c8; }
+
+.slider__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.slider__dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+
+.slider__dot::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 1px solid #f3f0e9;
+  border-radius: 50%;
+  background: rgba(36, 71, 52, 0.35);
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.slider__dot:hover::before { background: var(--hover); }
+
+.slider__dot[aria-current="true"]::before { background: var(--green); transform: scale(1.2); }
+
+/* 設備・アメニティ */
+.amenities { padding-bottom: 40px; }
+
+.amenities__body {
+  display: grid;
+  grid-template-columns: 1fr 440px;
+  gap: 40px;
+  height: clamp(360px, calc(100vh - var(--header-h) - 200px), 480px);
+  height: clamp(360px, calc(100svh - var(--header-h) - 200px), 480px);
+  margin-top: 48px;
+}
+
+.amenities__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.amenities__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg-beige);
+  width: 100%;
+  height: 100%;
+  border: 2px solid transparent;
+  color: var(--green);
+  font-size: 23px;
+  line-height: 34px;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.amenities__item:hover { color: var(--hover); }
+.amenities__item[aria-pressed="true"] { border-color: var(--green); }
+
+.amenities__item svg {
+  width: 50px;
+  height: 50px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* ========== フッター ========== */
+.footer { background: var(--bg-beige); }
+
+.footer__inner {
+  width: calc(100% - 200px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 65px 0 47px;
+}
+
+.footer__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-right: 59px;
+  border-bottom: 3px solid #c3c6c1;
+}
+
+.footer__logo img { width: 116px; height: auto; margin-bottom: -5px; }
+
+.footer__list {
+  display: flex;
+  gap: 104px;
+  padding-bottom: 18px;
+  color: var(--green);
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 33px;
+  color: var(--text-sub);
+  line-height: 32px;
+}
+
+.footer__bottom small { font-size: inherit; }
+
+/* アイコンはスマートフォンだけ表示 */
+.footer__icon {
+  display: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ========== 文字サイズ（内文） ==========
+   MUJI HOTEL GINZA を参考に、本文 14px・行間約2倍に揃える。見出し・メインビジュアルは対象外 */
+.text { font-size: 16px; line-height: 34px; }
+.heading-row__text { font-size: 18px; }
+.card__text { font-size: 16px; line-height: 30px; }
+.features__item { font-size: 16px; }
+.step__text,
+.shop__body,
+.night__text,
+.transport__text,
+.sight__body,
+.room__spec,
+.faq__answer { font-size: 16px; }
+.faq__question { font-size: 17px; }
+.location__address { font-size: 17px; }
+.amenities__item { font-size: 18px; }
+.sight-filter__btn { font-size: 16px; }
+
+/* ナビ・フッター・ボタン */
+.header__list,
+.lang__btn { font-size: 16px; letter-spacing: 0.1em; }
+.header__reserve { font-size: 18px; }
+.room-tabs__btn,
+.reservation__btn,
+.more { font-size: 21px; }
+.footer__list { font-size: 16px; letter-spacing: 0.1em; }
+.footer__bottom { font-size: 14px; }
+
+/* ========== 文字サイズ（見出し） ==========
+   MUJI HOTEL GINZA（見出し 24px）を参考に縮小。メインビジュアルの大見出しは対象外 */
+.heading__ja,
+.faq__title { font-size: 34px; line-height: 53px; }
+.lead { font-size: 21px; line-height: 39px; }
+.hero__sub { font-size: 21px; line-height: 37px; }
+.card__title,
+.night__name { font-size: 21px; }
+.transport__name { font-size: 18px; }
+.room__name { font-size: 27px; line-height: 41px; }
+.room__en { font-size: 18px; }
+.location__title { font-size: 25px; line-height: 39px; }
+.location__name { font-size: 21px; line-height: 34px; }
+.faq__heading { font-size: 21px; }
+.reservation__en { font-size: 21px; }
+.reservation__title { font-size: 41px; line-height: 64px; }
+.reservation__sub { font-size: 18px; }
+
+/* ========== タブレット ========== */
+@media (max-width: 1279px) {
+  :root { --header-h: 76px; }
+
+  .container,
+  .hero__inner,
+  .faq__inner,
+  .footer__inner { width: calc(100% - 96px); }
+
+  .header { padding: 0 48px 0 24px; }
+  .header__logo img { width: 90px; }
+
+  .header__toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    width: 44px;
+    height: 44px;
+    padding: 0 6px;
+  }
+
+  .header__toggle span {
+    height: 2px;
+    background: var(--green);
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  .header__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(10px) rotate(45deg); }
+  .header__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .header__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); }
+
+  /* メニュー：画面全体を覆い、ロゴ → 項目 → 言語選択 → 予約ボタンの順に中央へ並べる */
+  .header.is-menu-open { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .header__toggle { position: relative; z-index: 2; }
+
+  .header__nav {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 96px 24px 48px;
+    overflow-y: auto;
+    background: var(--bg-beige);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
+  }
+
+  .header__nav-logo { display: block; }
+  .header__nav-logo img { width: 66px; height: auto; }
+
+  .header__nav.is-open { visibility: visible; opacity: 1; }
+
+  .header__list { flex-direction: column; gap: 0; width: 300px; max-width: 100%; margin: -8px 0 0; font-size: 21px; text-align: center; }
+  .header__list li + li { border-top: 2px solid #c8c9c4; }
+  .header__list a { display: block; padding: 16px 0; }
+  .lang { margin: 0; text-align: center; }
+  .lang__btn { margin: 0 auto; }
+  .lang__menu { position: static; display: none; margin: 12px auto 0; transform: none; box-shadow: none; }
+  .lang__btn[aria-expanded="true"] + .lang__menu { display: block; }
+
+  /* ヘッダーに言語選択を出し、メニュー内のものは隠す */
+  .lang--sp { display: block; margin: 0 20px 0 auto; }
+  .lang--sp .lang__btn { gap: 8px; font-size: 17px; }
+  .lang--sp .lang__btn img { width: 22px; height: 22px; }
+  .lang--sp .lang__arrow { width: 12px; }
+
+  .lang--sp .lang__menu,
+  .lang--sp .lang__btn[aria-expanded="true"] + .lang__menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: -8px;
+    left: auto;
+    display: block;
+    margin: 0;
+    text-align: left;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .hero { height: auto; min-height: 113.2vw; }
+  .hero__inner { min-height: 113.2vw; gap: 120px; padding-bottom: max(12vw, 130px); }
+
+  .heading__en { font-size: min(132px, 13.5vw); }
+  .about__body { gap: 40px; }
+  .about__photo { width: 46%; }
+  .text { line-height: 46px; }
+  .features { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+  .features__item:nth-child(3) { border-left: 0; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .rooms__body { gap: 40px; }
+  .rooms__text { max-width: none; padding-top: 0; }
+  .access .heading__en { font-size: 11.5vw; }
+  .access .heading--long .heading__en { font-size: 9.1vw; }
+  .access__section { padding-top: 130px; }
+  .heading-row { grid-template-columns: 1fr; gap: 24px; }
+  .heading-row__text { top: 0; font-size: 21px; }
+  .location__inner { gap: 32px; }
+  .steps,
+  .sights { gap: 24px; }
+  .sights > li { flex-basis: calc((100% - 48px) / 2.4); }
+  .step:nth-child(2) .step__arrow { display: none; }
+  .step__arrow { top: 50%; margin-top: -20px; }
+  .shops { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+  .night { flex-direction: column; padding: 40px; }
+  .night__photo { flex: none; width: 100%; height: auto; aspect-ratio: 450 / 250; }
+  .night__list { flex: none; width: 100%; }
+  .transport { grid-template-columns: 1fr; }
+  .room { grid-template-columns: 1fr; height: auto; min-height: 0; }
+  .room__text { padding: 40px 48px 48px; }
+  .room .slider { margin: 0 48px 48px; }
+  .room-book { margin-top: 32px; }
+  .slider { aspect-ratio: 865 / 650; }
+  .amenities__body { grid-template-columns: 1fr; height: auto; }
+  .amenities__slider { aspect-ratio: 16 / 9; }
+  .amenities__list { grid-template-columns: repeat(4, 1fr); }
+  .footer__top { padding-right: 24px; }
+  .footer__list { gap: 56px; }
+}
+
+/* ========== スマートフォン ========== */
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+
+  body { font-size: 17px; letter-spacing: 0.06em; }
+
+  .container,
+  .hero__inner,
+  .faq__inner,
+  .footer__inner { width: calc(100% - 40px); }
+
+  .header { padding: 0 14px 0 12px; font-size: 18px; }
+  .header__logo img { width: 66px; }
+
+  .heading__en { left: 8px; margin-bottom: -16px; font-size: 14.5vw; }
+  .heading__ja { font-size: min(30px, 6.3vw); line-height: 46px; letter-spacing: 0.06em; }
+  .lead { font-size: 21px; line-height: 34px; }
+  .text { line-height: 34px; }
+
+  .hero,
+  .hero__inner { min-height: 100svh; }
+  .hero__inner { --hero-pt: 150px; --hero-copy-h: 180px; gap: 80px; padding: 150px 0 110px; }
+  .hero__title { font-size: min(34px, 8.6vw); line-height: 1.47; word-break: auto-phrase; text-wrap: balance; }
+  .hero__sub { font-size: min(18px, 4.6vw); line-height: 1.78; word-break: auto-phrase; }
+  .hero__text { font-size: 17px; line-height: 39px; }
+
+  .about { padding-top: 110px; }
+  .about__body { flex-direction: column; gap: 32px; margin-top: 24px; }
+  .about__text { padding-top: 0; }
+  .about__text .text { margin-top: 20px; }
+  .about__text { padding: 0 10px; }
+  .about__photo { width: 100%; }
+
+  /* 4つのポイント：2×2 のカード */
+  .features__title { display: block; margin: 28px 10px 0; font-size: 21px; font-weight: 600; line-height: 32px; }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 19px; margin-top: 32px; }
+
+  .features__item,
+  .features__item + .features__item,
+  .features__item:nth-child(3) {
+    justify-content: center;
+    gap: 16px;
+    min-height: calc((100vw - 59px) / 2); /* 文字が少ないときは正方形 */
+    padding: 14px 6px;
+    border-left: 0;
+    background: var(--bg-beige);
+    color: var(--text-sub);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    line-height: 27px;
+  }
+
+  .features__item img { width: 44px; height: 44px; }
+  .features__stations > span { line-height: 23px; }
+  .features__stations > span + span { margin-top: 8px; }
+  .sp-br { display: inline; }
+
+  .area,
+  .rooms { padding-top: 110px; }
+  .area .lead,
+  .rooms .lead { margin-top: 24px; }
+
+  /* 周辺情報：写真を左、項目名と矢印を右に並べた横長のカード */
+  .area .lead { padding: 0 10px; }
+  .cards { grid-template-columns: 1fr; gap: 20px; margin-top: 24px; }
+  .cards .card { box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25); }
+  .cards .card__link { display: flex; height: 85px; }
+  .cards .card__photo { flex: none; width: 120px; aspect-ratio: auto; }
+  .cards .card__body { display: flex; flex: 1; align-items: center; padding: 0 22px; }
+  .cards .card__body::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    border-top: 2px solid var(--text);
+    border-right: 2px solid var(--text);
+    transform: rotate(45deg);
+  }
+  .cards .card__title { gap: 14px; font-size: 18px; line-height: 27px; white-space: normal; }
+  .cards .card__title img { width: 22px; height: 22px; filter: brightness(0); opacity: 0.8; }
+  .cards .card__text { display: none; }
+
+  /* 客室：文章 → 写真 → 「客室の詳細を見る」ボタンの順に並べる */
+  .rooms .lead { padding: 0 10px; }
+  .rooms__band { margin-top: 20px; padding: 0 0 64px; background: none; }
+  .rooms__body { flex-direction: column; align-items: stretch; gap: 0; }
+  .rooms__text { display: contents; }
+  .rooms__text .text { order: 1; padding: 0 10px; line-height: 34px; }
+  .rooms__photo { order: 2; width: auto; height: auto; margin: 24px 10px 0; aspect-ratio: 4 / 3; }
+  .more { display: none; }
+
+  .rooms__btn {
+    order: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 236px;
+    height: 44px;
+    margin: 32px auto 0;
+    background: var(--bg-beige);
+    border: 1.5px solid var(--green);
+    color: var(--green);
+    font-family: var(--sans);
+    font-size: 17px;
+    font-weight: 500;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+
+  .rooms__btn::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .rooms__btn:hover { border-color: var(--hover); color: var(--hover); opacity: 1; }
+
+  .reservation { height: auto; }
+  .reservation__inner { padding: 68px 20px; }
+  .reservation__en { font-size: 21px; }
+  .reservation__title { margin-top: 12px; font-size: 32px; line-height: 50px; }
+  .reservation__sub { margin-top: 12px; font-size: 18px; line-height: 32px; letter-spacing: 0.02em; }
+  .reservation__btn { gap: 18px; max-width: min(100%, 340px); height: 64px; margin-top: 56px; font-size: 21px; }
+  .reservation__btn img { width: 24px; height: 24px; }
+  .reservation__calendar { width: 24px; }
+
+  .access { padding-bottom: 64px; }
+  .access__intro { padding-top: 64px; }
+  .access__section { padding-top: 100px; }
+  .access .heading__en { font-size: 12.5vw; margin-bottom: -10px; }
+  .access .heading--long .heading__en { font-size: 10vw; margin-bottom: -6px; }
+  .page-photo { height: 75vw; }
+  .heading-row { gap: 16px; min-height: 0; }
+  .heading-row__text { font-size: 17px; line-height: 32px; }
+
+  .location { margin-top: 40px; }
+  .location__inner { flex-direction: column; gap: 28px; padding: 36px 0; }
+  .location__text { padding: 0; }
+  .location__title { font-size: 25px; line-height: 41px; }
+  .location__name { margin: 14px 0 0 42px; font-size: 21px; line-height: 32px; }
+  .location__address { margin: 6px 0 0 42px; font-size: 16px; line-height: 27px; }
+  .location__map { width: 100%; height: 280px; }
+
+  .steps { grid-template-columns: 1fr; gap: 56px; margin-top: 32px; }
+  .step__text { padding: 16px 16px 18px; line-height: 30px; }
+  .step__arrow,
+  .step:nth-child(2) .step__arrow { display: block; top: 100%; left: 50%; margin: 8px 0 0 -20px; transform: rotate(90deg); }
+
+  .shops { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
+  .shop__kind { margin-top: 4px; }
+
+  .night { gap: 16px; margin-top: 32px; padding: 20px; }
+  .night__item { grid-template-columns: 30px 1fr 30px; row-gap: 2px; padding: 12px 0; }
+  .night__name { padding-left: 0; font-size: 21px; }
+  .night__text { grid-column: 2; grid-row: 2; line-height: 27px; }
+  .night__item img:first-child { grid-row: 1 / 3; }
+  .night__item img:last-child { grid-column: 3; grid-row: 1 / 3; }
+
+  .transport { gap: 28px; margin-top: 32px; }
+  .transport__photo { width: 38%; aspect-ratio: auto; min-height: 120px; }
+  .transport__name { gap: 8px; height: 40px; padding: 0 0 6px 10px; font-size: 18px; }
+  .transport__name svg { width: 24px; }
+  .transport__text { padding: 8px 0 36px 12px; line-height: 27px; }
+  .transport__arrow { right: 0; }
+
+  .sight-bar { margin-top: 28px; }
+  .sight-filter { display: grid; flex: 1; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .sight-nav { display: none; }
+  .sight-filter__btn { min-width: 0; height: 40px; padding: 0 8px; font-size: 16px; }
+  .sights { gap: 14px; margin-top: 24px; }
+  .sights > li { flex-basis: 62%; }
+  .sight__body { padding: 12px 10px 14px; font-size: 15px; line-height: 25px; }
+  .sight__name { margin-bottom: 4px; font-size: 16px; }
+
+  .rooms-page { padding-top: 64px; }
+  .room-tabs__lead { margin-top: 40px; font-size: 17px; }
+  .room-tabs { gap: 12px; margin: 10px auto 32px; }
+  .room-tabs__btn { padding: 8px 14px; }
+  .room-tabs__name { font-size: 20px; line-height: 28px; letter-spacing: 0.02em; }
+  .room-tabs__nums { letter-spacing: 0; }
+  .room-book { margin-top: 24px; padding: 0 10px; }
+  .room-book__list { grid-template-columns: repeat(3, 1fr); }
+  .room-book__reserve { max-width: none; }
+  .rooms-rating { padding: 0 10px; }
+  .amenities__more { font-size: 15px; line-height: 27px; }
+  .slider__dots { bottom: 10px; }
+
+  /* 客室：写真（左右に矢印）→ 部屋名 → 規格の表 → 予約ボタン */
+  .room { display: flex; flex-direction: column; background: none; }
+  .room__media { order: -1; margin: 0 20px; }
+  .room .slider { margin: 0 24px; aspect-ratio: 4 / 3; }
+
+  .room__arrow.chevron-btn--prev { left: -6px; }
+  .room__arrow.chevron-btn--next { right: -6px; }
+
+  .room__text { padding: 32px 20px 40px; }
+  .room__name { padding: 0 10px; font-size: 23px; line-height: 34px; }
+  .room__en { margin-top: 4px; padding: 0 10px; font-size: 15px; letter-spacing: 0.1em; line-height: 25px; }
+
+  .room__spec {
+    grid-template-columns: fit-content(60%) 1fr; /* 項目名を優先し、長い内容は右側で折り返す */
+    row-gap: 0;
+    margin: 20px 0 0;
+    padding: 6px 20px;
+    background: var(--bg-beige);
+  }
+
+  .room__note { margin: 10px 0 0; padding: 0 10px; letter-spacing: 0; text-wrap: balance; }
+
+  .room__spec dt,
+  .room__spec dd {
+    padding: 8px 0;
+    border-bottom: 2px solid #c8c9c4;
+    line-height: 30px;
+  }
+
+  .room__spec dt { display: flex; align-items: center; gap: 14px; padding-left: 6px; }
+  .room__spec dd { padding: 8px 6px 8px 6px; border-left: 0; text-align: right; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  .room__spec dt:last-of-type,
+  .room__spec dd:last-of-type { border-bottom: 0; }
+
+  .room__spec-icon {
+    display: block;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .amenities__body { gap: 20px; margin-top: 32px; }
+  .amenities__slider { aspect-ratio: 4 / 3; }
+  .amenities__list { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .amenities__item { gap: 12px; padding: 24px 12px; font-size: 18px; }
+  .amenities__item img,
+  .amenities__item svg { width: 40px; height: 40px; }
+
+  /* 左右の「‹ ›」ボタン（客室の写真・飲食店・買い物で共通） */
+  .chevron-btn {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 44px;
+    margin-top: -22px;
+    color: var(--text);
+  }
+
+  .chevron-btn::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+  }
+
+  .chevron-btn--prev::before { margin-left: 6px; transform: rotate(-135deg); }
+  .chevron-btn--next::before { margin-right: 6px; transform: rotate(45deg); }
+  .chevron-btn:hover { color: var(--hover); }
+
+  /* ---- アクセス（スマートフォン） ---- */
+  .heading-row__text { padding: 0 10px; }
+
+  /* ホテルの所在地：カードにまとめる */
+  .location { background: none; }
+  .location__inner { gap: 14px; padding: 22px 20px 24px; background: var(--bg-beige); }
+  .location__title { gap: 10px; font-size: 18px; line-height: 30px; }
+  .location__title img { width: 22px; height: 22px; }
+  .location__name { margin: 12px 0 0 32px; color: var(--hover); font-size: 18px; line-height: 30px; }
+  .location__address { margin: 4px 0 0 32px; font-size: 16px; line-height: 25px; }
+  .location__map { height: 150px; }
+
+  .location__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: 44px;
+    border: 1.5px solid var(--green);
+    color: var(--green);
+    font-family: var(--sans);
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .location__btn::after { content: "↗"; font-size: 18px; }
+
+  .location__btn:hover { border-color: var(--hover); color: var(--hover); opacity: 1; }
+
+  /* 道順：番号つきの縦のタイムライン */
+  /* 縦線は各項目の背景に描き、1番目と4番目の丸の中心で止める（項目の下 18px が間隔） */
+  .steps { gap: 0; padding-left: 0; counter-reset: step; }
+
+  .step {
+    padding: 0 0 18px 40px;
+    background: linear-gradient(var(--green), var(--green)) no-repeat 13px 0 / 2px 100%;
+    counter-increment: step;
+  }
+
+  .step:first-child { background-position: 13px 100%; background-size: 2px calc(50% + 9px); }
+  .step:last-child { padding-bottom: 0; background-size: 2px 50%; }
+
+  .step::before {
+    content: counter(step);
+    position: absolute;
+    top: calc((100% - 18px) / 2);
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-top: -14px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #f3f0e9;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .step:last-child::before { top: 50%; }
+
+  .step__arrow,
+  .step:nth-child(2) .step__arrow { display: none; }
+  .step__card { display: flex; }
+  .step__card .card__photo { flex: none; width: 44%; aspect-ratio: 4 / 3; }
+  .step__text { align-self: center; padding: 10px 12px; font-size: 16px; line-height: 27px; }
+
+  /* 飲食店・買い物：1枚ずつ横に並べ、左右の矢印で切り替える */
+  .shops-wrap { position: relative; margin-top: 32px; padding: 0 24px; }
+  .shops-wrap .shops { display: flex; gap: 24px; margin: 0; padding: 0 2px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .shops-wrap .shops::-webkit-scrollbar { display: none; }
+  .shops-wrap .shops > li { flex: 0 0 100%; scroll-snap-align: start; }
+  .shops__arrow { display: grid; }
+  .shops__arrow.chevron-btn--prev { left: -6px; }
+  .shops__arrow.chevron-btn--next { right: -6px; }
+
+  /* 夜の楽しみ：写真なし、区切り線つきのリスト */
+  .night__photo { display: none; }
+  .night__list li + li { border-top: 2px solid #c8c9c4; }
+
+  /* 周辺の交通：2×2 のカード */
+  .transport { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .transport__item { flex-direction: column; }
+  .transport__photo { width: 100%; min-height: 0; aspect-ratio: 4 / 3; }
+  .transport__body { display: flex; align-items: center; padding: 0 10px; background: var(--bg-beige); }
+  .transport__name { flex: 1; gap: 6px; height: 48px; padding: 0; border: 0; font-size: 16px; font-weight: 500; letter-spacing: 0.02em; }
+  .transport__name svg { width: 20px; }
+  .transport__text { display: none; }
+  .transport__arrow { position: static; width: 24px; height: 24px; }
+
+  /* 観光地：絞り込みは1行、カードは2列で全部表示 */
+  .sight-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sight-filter__btn { flex: 1 1 auto; height: 36px; padding: 0 6px; font-size: 15px; letter-spacing: 0.02em; white-space: nowrap; }
+  .sights { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 14px; overflow: visible; }
+  .sights > li { flex: none; }
+
+  .faq { padding: calc(var(--header-h) + 56px) 0 90px; }
+  .faq__title { margin-bottom: 40px; }
+  .faq__group + .faq__group { margin-top: 48px; }
+  .faq__heading { margin-bottom: 20px; font-size: 21px; }
+  .faq__item + .faq__item { margin-top: 12px; }
+  .faq__question { gap: 12px; padding: 10px 14px; line-height: 30px; }
+  .faq__answer { padding: 12px 14px 4px; line-height: 32px; }
+
+  /* フッター：メニューを縦に並べ、ロゴとコピーライトを下に中央揃え */
+  .footer__inner { padding: 36px 0 28px; }
+  .footer__top { flex-direction: column; align-items: stretch; padding: 0; border-bottom-width: 3px; }
+  .footer__list { order: -1; flex-direction: column; gap: 0; padding: 0; font-size: 18px; }
+  .footer__list li { border-bottom: 3px solid #c3c6c1; }
+
+  .footer__list a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 58px;
+    padding: 0 26px 0 42px;
+  }
+
+  .footer__list a::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .footer__icon { display: block; }
+  .footer__logo { align-self: center; padding: 36px 0 30px; }
+  .footer__logo img { width: 84px; margin: 0; }
+  .footer__bottom { flex-direction: column; align-items: center; gap: 14px; margin-top: 22px; font-size: 15px; }
+
+  /* 文字サイズ（内文）：MUJI HOTEL GINZA を参考に本文 14px */
+  body { font-size: 16px; }
+  .text { line-height: 32px; }
+  .heading-row__text { font-size: 16px; }
+  .step__text,
+  .location__address { font-size: 15px; }
+  .faq__question,
+  .faq__answer { font-size: 16px; }
+  .rooms__btn,
+  .location__btn { font-size: 16px; }
+  .reservation__btn { font-size: 18px; }
+  .footer__bottom { font-size: 14px; }
+
+}
+
+
+/* ========== スクロールの演出 ==========
+   画面に入った段落を、その場でゆっくり淡く浮かび上がらせる（JSで .reveal / .is-in を付ける）。
+   動かしたり隠したりはせず、透明度だけを変える */
+.has-reveal .reveal:not(.is-in) { opacity: 0; }
+
+/* ゆっくり始まり、静かに止まる曲線で長めに見せると落ち着いた印象になる */
+.reveal.is-in { animation: reveal-fade 2s cubic-bezier(0.33, 0, 0.2, 1) var(--reveal-delay, 0s) backwards; }
+
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 最初の画面の文字は、読み込み時にゆっくり現れる */
+.hero__copy,
+.hero__text { animation: reveal-fade 1.6s ease-out 0.2s backwards; }
+.hero__text { animation-delay: 0.45s; }
+
+/* 本文はスクロールに合わせて少しずつ現れる（透明度は script.js が設定） */
+.hero__text.is-scroll-fade { animation: none; opacity: var(--scroll-fade, 0); transform: translateY(var(--scroll-shift, 24px)); will-change: opacity, transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll,
+  .hero__copy,
+  .hero__text { animation: none; }
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* とても小さいスマートフォン：客室タイプのボタンの文字がはみ出さないようにする */
+@media (max-width: 359px) {
+  .room-tabs { gap: 8px; }
+  .room-tabs__btn { gap: 6px; padding: 8px 10px; }
+  .room-tabs__name { font-size: 16px; line-height: 24px; letter-spacing: 0; }
+  .room-tabs__nums { font-size: 13px; }
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M HOTEL TOKYO｜大久保の街で、楽しむ</title>
+  <meta name="description" content="大久保駅から徒歩約1分。最大10名まで宿泊できる、グループ旅行に最適なホテル M HOTEL TOKYO。">
+  <!-- アイコン（ブラウザのタブ・スマートフォンのホーム画面） -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="img/common/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/common/apple-touch-icon.png">
+  <meta name="theme-color" content="#f8f7f3">
+  <!-- LINE・Facebook・X などで共有したときの表示。網址の部分は set-domain.py で正式なものに置き換える -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="M HOTEL TOKYO">
+  <meta property="og:title" content="M HOTEL TOKYO｜大久保の街で、楽しむ">
+  <meta property="og:description" content="大久保駅から徒歩約1分。最大10名まで宿泊できる、グループ旅行に最適なホテル M HOTEL TOKYO。">
+  <meta property="og:url" content="__SITE_URL__/">
+  <meta property="og:image" content="__SITE_URL__/img/common/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- 言語ごとのページ（検索エンジン向け。?lang= で各言語の表示になる） -->
+  <link rel="alternate" hreflang="ja" href="__SITE_URL__/">
+  <link rel="alternate" hreflang="en" href="__SITE_URL__/?lang=en">
+  <link rel="alternate" hreflang="zh-Hant" href="__SITE_URL__/?lang=zh-Hant">
+  <link rel="alternate" hreflang="ko" href="__SITE_URL__/?lang=ko">
+  <link rel="alternate" hreflang="th" href="__SITE_URL__/?lang=th">
+  <link rel="alternate" hreflang="vi" href="__SITE_URL__/?lang=vi">
+  <link rel="alternate" hreflang="x-default" href="__SITE_URL__/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <!-- ========== ヘッダー ========== -->
+  <header class="header">
+    <a class="header__logo" href="#top"><img src="img/common/logo.png" alt="M HOTEL TOKYO" width="165" height="110"></a>
+
+    <!-- スマートフォン・タブレット用の言語選択 -->
+    <div class="lang lang--sp">
+      <button class="lang__btn" type="button" aria-label="言語選択" aria-expanded="false" aria-controls="lang-menu-sp">
+        <img src="img/icons/globe.svg" alt="" width="20" height="20">
+        <span class="lang__code">JP</span>
+        <svg class="lang__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 1.5l7 7 7-7"/></svg>
+      </button>
+      <ul class="lang__menu" id="lang-menu-sp">
+        <li><a href="?lang=ja" lang="ja" hreflang="ja">日本語</a></li>
+        <li><a href="?lang=en" lang="en" hreflang="en">English</a></li>
+        <li><a href="?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+        <li><a href="?lang=ko" lang="ko" hreflang="ko">한국어</a></li>
+        <li><a href="?lang=th" lang="th" hreflang="th">ภาษาไทย</a></li>
+        <li><a href="?lang=vi" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+      </ul>
+    </div>
+
+    <button class="header__toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="header__nav" id="nav">
+      <!-- スマートフォン・タブレットのメニュー画面だけ表示 -->
+      <a class="header__nav-logo" href="#top"><img src="img/common/logo.png" alt="M HOTEL TOKYO" width="165" height="110"></a>
+      <ul class="header__list">
+        <li><a href="#top">トップ</a></li>
+        <li><a href="rooms.html">客室紹介</a></li>
+        <li><a href="access.html">アクセス</a></li>
+        <li><a href="faq.html">F&amp;Q</a></li>
+      </ul>
+
+      <div class="lang">
+        <button class="lang__btn" type="button" aria-expanded="false" aria-controls="lang-menu">
+          <img src="img/icons/globe.svg" alt="" width="20" height="20">
+          言語選択
+          <svg class="lang__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 1.5l7 7 7-7"/></svg>
+        </button>
+        <ul class="lang__menu" id="lang-menu">
+          <li><a href="?lang=ja" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="?lang=en" lang="en" hreflang="en">English</a></li>
+          <li><a href="?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+          <li><a href="?lang=ko" lang="ko" hreflang="ko">한국어</a></li>
+          <li><a href="?lang=th" lang="th" hreflang="th">ภาษาไทย</a></li>
+          <li><a href="?lang=vi" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+        </ul>
+      </div>
+
+      <!-- 予約サイトのURLを入れる -->
+      <a class="header__reserve" href="https://zh-t.airbnb.com/users/profile/1487950343495302434?previous_page_name=PdpHomeMarketplace" target="_blank" rel="noopener">ご予約<img src="img/icons/external.svg" alt="" width="25" height="25"></a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========== メインビジュアル ========== -->
+    <section class="hero">
+      <div class="photo hero__photo"><img src="img/top/main.jpg" srcset="img/top/main-small.jpg 1600w, img/top/main.jpg 2560w" sizes="(max-width: 767px) 300vw, 180vw" alt="新大久保駅前の街並み" width="2560" height="1440" decoding="async"></div>
+      <!-- 最初に見せる客室の写真。数秒ごとに街の写真と入れ替わる（script.js） -->
+      <div class="hero__room">
+        <div class="photo hero__room-photo"><img src="img/top/main-room.jpg" alt="M HOTEL TOKYOの客室" width="1440" height="959" fetchpriority="high" decoding="async"></div>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <h1 class="hero__title">大久保の街で、楽しむ</h1>
+          <p class="hero__sub">家族や友人と一緒に、<br>東京での旅をもっと自由に、もっと快適に</p>
+        </div>
+        <p class="hero__text">M HOTEL TOKYOがあるのは、多国籍な文化が交わる街、大久保・新大久保。韓国料理をはじめ、世界各国のグルメやショッピングを楽しめる、活気あふれるエリアです。東京各地へのアクセスも良く、観光の拠点にも便利。家族や友人とくつろげる客室や充実した設備で、快適な滞在をサポートします。M HOTEL TOKYOを拠点に、この街ならではの東京の旅をお楽しみください。</p>
+      </div>
+      <a class="hero__scroll" href="#about" aria-label="下へスクロール">
+        <svg viewBox="0 0 40 22" aria-hidden="true"><path d="M2 2l18 18L38 2"/></svg>
+      </a>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="heading">
+          <span class="heading__en" aria-hidden="true">ABOUT</span>
+          <h2 class="heading__ja">M HOTEL TOKYOについて</h2>
+        </div>
+
+        <div class="about__body">
+          <div class="about__text">
+            <p class="lead">仲間と一緒に、<br>東京での時間をもっと楽しく。</p>
+            <p class="text">最大10名まで宿泊できる広々とした客室と、キッチンやランドリーなどの充実した設備を備えた、グループ旅行に最適なホテルです。大久保駅から徒歩約1分。新宿や都内の主要エリアへもスムーズにアクセスでき、観光の拠点として最適なロケーションです。</p>
+          </div>
+          <div class="photo about__photo"><img src="img/top/about.jpg" alt="M HOTEL TOKYOの外観" width="1440" height="959" loading="lazy" decoding="async"></div>
+        </div>
+
+        <h3 class="features__title">選ばれる4つのポイント</h3>
+        <ul class="features">
+          <li class="features__item"><img src="img/icons/people.svg" alt="" width="50" height="50"><span data-i18n="最大10名まで宿泊可能">最大10名まで<br class="sp-br">宿泊可能</span></li>
+          <li class="features__item"><img src="img/icons/train-fill.svg" alt="" width="50" height="50"><span class="features__stations"><span data-i18n="総武線大久保駅徒歩約1分">総武線大久保駅<br class="sp-br">徒歩約1分</span><span data-i18n="山手線新大久保駅徒歩約5分">山手線新大久保駅<br class="sp-br">徒歩約5分</span></span></li>
+          <li class="features__item"><img src="img/icons/pot.svg" alt="" width="50" height="50"><span data-i18n="キッチン・ランドリー完備">キッチン・<br class="sp-br">ランドリー完備</span></li>
+          <li class="features__item"><img src="img/icons/pin.svg" alt="" width="50" height="50"><span data-i18n="新宿など主要エリアへ好アクセス">新宿など主要<br class="sp-br">エリアへ好アクセス</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== AREA GUIDE ========== -->
+    <section class="area" id="area">
+      <div class="container">
+        <div class="heading">
+          <span class="heading__en" aria-hidden="true">AREA GUIDE</span>
+          <h2 class="heading__ja">周辺情報</h2>
+        </div>
+        <p class="lead">多彩な文化に触れながら、<br>この街ならではの楽しみを。</p>
+
+        <ul class="cards">
+          <li class="card">
+            <a class="card__link" href="access.html">
+              <div class="photo card__photo"><img src="img/top/guide/access.jpg" alt="大久保駅の改札口" width="1000" height="562" loading="lazy" decoding="async"></div>
+              <div class="card__body">
+                <h3 class="card__title"><img src="img/icons/train.svg" alt="" width="30" height="30">アクセス</h3>
+                <p class="card__text">新宿へもすぐ。東京の主要エリアへも便利。</p>
+              </div>
+            </a>
+          </li>
+          <li class="card">
+            <a class="card__link" href="access.html#food">
+              <div class="photo card__photo"><img src="img/top/guide/gourmet.jpg" alt="韓国焼肉サムギョプサル" width="1000" height="714" loading="lazy" decoding="async"></div>
+              <div class="card__body">
+                <h3 class="card__title"><img src="img/icons/food.svg" alt="" width="30" height="30">グルメ</h3>
+                <p class="card__text">韓国料理をはじめ、多国籍の飲食店が集まる。</p>
+              </div>
+            </a>
+          </li>
+          <li class="card">
+            <a class="card__link" href="access.html#shopping">
+              <div class="photo card__photo"><img src="img/top/guide/shopping.jpg" alt="ドラッグストアでの買い物かご" width="1000" height="666" loading="lazy" decoding="async"></div>
+              <div class="card__body">
+                <h3 class="card__title"><img src="img/icons/bag.svg" alt="" width="30" height="30">ショッピング</h3>
+                <p class="card__text">コスメや食材、雑貨まで楽しめる。</p>
+              </div>
+            </a>
+          </li>
+          <li class="card">
+            <a class="card__link" href="access.html#nightlife">
+              <div class="photo card__photo"><img src="img/top/guide/nightlife.jpg" alt="夜の大久保の飲食店街" width="1000" height="563" loading="lazy" decoding="async"></div>
+              <div class="card__body">
+                <h3 class="card__title"><img src="img/icons/moon.svg" alt="" width="30" height="30">夜の楽しみ</h3>
+                <p class="card__text">夜遅くまで営業する飲食店も多く、旅の後も楽しめる。</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== ROOMS ========== -->
+    <section class="rooms" id="rooms">
+      <div class="container">
+        <div class="heading">
+          <span class="heading__en" aria-hidden="true">ROOMS</span>
+          <h2 class="heading__ja">客室</h2>
+        </div>
+        <p class="lead">旅のひとときも、<br>大切な人とくつろげる空間で。</p>
+      </div>
+
+      <div class="rooms__band">
+        <div class="container rooms__body">
+          <div class="photo rooms__photo"><img src="img/rooms/main.jpg" alt="客室のテーブルに飾られた花" width="1440" height="959" loading="lazy" decoding="async"></div>
+          <div class="rooms__text">
+            <p class="text">家族や友人と一緒に過ごす、東京でのひととき。M HOTEL TOKYOでは、最大10名まで宿泊できる客室をご用意しています。キッチンや洗濯機、乾燥機など、旅先での生活を支える設備に加え、シャワールームとトイレをそれぞれ2つ備えています。観光を楽しんだ後も、同じ空間でくつろぎながら、家族や友人との時間をお楽しみいただけます。</p>
+            <a class="more" href="rooms.html">more<span aria-hidden="true">&gt;&gt;</span></a>
+            <!-- スマートフォンだけ表示 -->
+            <a class="rooms__btn" href="rooms.html">客室の詳細を見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RESERVATION ========== -->
+    <section class="reservation" id="reservation">
+      <div class="photo reservation__photo"><img src="img/common/reservation.jpg" alt="" width="1440" height="959" loading="lazy" decoding="async"></div>
+      <div class="reservation__inner">
+        <p class="reservation__en">RESERVATION</p>
+        <h2 class="reservation__title">大久保の街で、楽しむ。</h2>
+        <p class="reservation__sub">家族や友人と過ごす、東京でのひととき。</p>
+        <!-- 予約サイトのURLを入れる -->
+        <a class="reservation__btn" href="https://zh-t.airbnb.com/users/profile/1487950343495302434?previous_page_name=PdpHomeMarketplace" target="_blank" rel="noopener">
+          <svg class="reservation__calendar" viewBox="0 0 28 28" aria-hidden="true">
+            <path d="M1.5 4.5h25v21h-25zM1.5 9.5h25M7.5 1v6M14 1v6M20.5 1v6"/>
+            <path stroke-dasharray="2 3" d="M6.5 13.5h16M6.5 17.5h16M6.5 21.5h16"/>
+          </svg>
+          宿泊予約はこちら
+          <img src="img/icons/external.svg" alt="" width="32" height="32">
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== フッター ========== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <a class="footer__logo" href="#top"><img src="img/common/logo.png" alt="M HOTEL TOKYO" width="165" height="110"></a>
+        <ul class="footer__list">
+          <li><a href="#top"><svg class="footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h4.5v-4.5a2 2 0 0 1 4 0V20h4.5V9.5"/></svg>トップ</a></li>
+          <li><a href="rooms.html"><svg class="footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M5.5 20.5V3.5h8v17"/><path d="M13.5 5.5h5v15"/><circle cx="11" cy="12" r="0.9" fill="currentColor" stroke="none"/></svg>客室紹介</a></li>
+          <li><a href="access.html"><svg class="footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg>アクセス</a></li>
+          <li><a href="faq.html"><svg class="footer__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.8" r="0.9" fill="currentColor" stroke="none"/></svg>F&amp;Q</a></li>
+        </ul>
+      </div>
+      <div class="footer__bottom">
+        <small>© M HOTEL TOKYO</small>
+        <a href="#">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

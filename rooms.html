@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>客室紹介｜M HOTEL TOKYO</title>
+  <meta name="description" content="M HOTEL TOKYOの客室紹介。最大10名まで宿泊できる客室の設備・アメニティをご案内します。">
+  <!-- アイコン（ブラウザのタブ・スマートフォンのホーム画面） -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="img/common/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/common/apple-touch-icon.png">
+  <meta name="theme-color" content="#f8f7f3">
+  <!-- LINE・Facebook・X などで共有したときの表示。網址の部分は set-domain.py で正式なものに置き換える -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="M HOTEL TOKYO">
+  <meta property="og:title" content="客室紹介｜M HOTEL TOKYO">
+  <meta property="og:description" content="M HOTEL TOKYOの客室紹介。最大10名まで宿泊できる客室の設備・アメニティをご案内します。">
+  <meta property="og:url" content="__SITE_URL__/rooms.html">
+  <meta property="og:image" content="__SITE_URL__/img/common/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- 言語ごとのページ（検索エンジン向け。?lang= で各言語の表示になる） -->
+  <link rel="alternate" hreflang="ja" href="__SITE_URL__/rooms.html">
+  <link rel="alternate" hreflang="en" href="__SITE_URL__/rooms.html?lang=en">
+  <link rel="alternate" hreflang="zh-Hant" href="__SITE_URL__/rooms.html?lang=zh-Hant">
+  <link rel="alternate" hreflang="ko" href="__SITE_URL__/rooms.html?lang=ko">
+  <link rel="alternate" hreflang="th" href="__SITE_URL__/rooms.html?lang=th">
+  <link rel="alternate" hreflang="vi" href="__SITE_URL__/rooms.html?lang=vi">
+  <link rel="alternate" hreflang="x-default" href="__SITE_URL__/rooms.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400&family=Montserrat:wght@500&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <!-- ========== ヘッダー ========== -->
+  <header class="header">
+    <a class="header__logo" href="index.html"><img src="img/common/logo.png" alt="M HOTEL TOKYO" width="165" height="110"></a>
+
+    <!-- スマートフォン・タブレット用の言語選択 -->
+    <div class="lang lang--sp">
+      <button class="lang__btn" type="button" aria-label="言語選択" aria-expanded="false" aria-controls="lang-menu-sp">
+        <img src="img/icons/globe.svg" alt="" width="20" height="20">
+        <span class="lang__code">JP</span>
+        <svg class="lang__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 1.5l7 7 7-7"/></svg>
+      </button>
+      <ul class="lang__menu" id="lang-menu-sp">
+        <li><a href="?lang=ja" lang="ja" hreflang="ja">日本語</a></li>
+        <li><a href="?lang=en" lang="en" hreflang="en">English</a></li>
+        <li><a href="?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+        <li><a href="?lang=ko" lang="ko" hreflang="ko">한국어</a></li>
+        <li><a href="?lang=th" lang="th" hreflang="th">ภาษาไทย</a></li>
+        <li><a href="?lang=vi" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+      </ul>
+    </div>
+
+    <button class="header__toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="header__nav" id="nav">
+      <!-- スマートフォン・タブレットのメニュー画面だけ表示 -->
+      <a class="header__nav-logo" href="index.html"><img src="img/common/logo.png" alt="M HOTEL TOKYO" width="165" height="110"></a>
+      <ul class="header__list">
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="rooms.html">客室紹介</a></li>
+        <li><a href="access.html">アクセス</a></li>
+        <li><a href="faq.html">F&amp;Q</a></li>
+      </ul>
+
+      <div class="lang">
+        <button class="lang__btn" type="button" aria-expanded="false" aria-controls="lang-menu">
+          <img src="img/icons/globe.svg" alt="" width="20" height="20">
+          言語選択
+          <svg class="lang__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 1.5l7 7 7-7"/></svg>
+        </button>
+        <ul class="lang__menu" id="lang-menu">
+          <li><a href="?lang=ja" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="?lang=en" lang="en" hreflang="en">English</a></li>
+          <li><a href="?lang=zh-Hant" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+          <li><a href="?lang=ko" lang="ko" hreflang="ko">한국어</a></li>
+          <li><a href="?lang=th" lang="th" hreflang="th">ภาษาไทย</a></li>
+          <li><a href="?lang=vi" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+        </ul>
+      </div>
+
+      <!-- 予約サイトのURLを入れる -->
+      <a class="header__reserve" href="https://zh-t.airbnb.com/users/profile/1487950343495302434?previous_page_name=PdpHomeMarketplace" target="_blank" rel="noopener">ご予約<img src="img/icons/external.svg" alt="" width="25" height="25"></a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========== 客室紹介 ========== -->
+    <div class="photo page-photo page-photo--rooms"><img src="img/rooms/main.jpg" alt="客室のテーブルに飾られた花" width="1440" height="959" fetchpriority="high" decoding="async"></div>
+
+    <section class="rooms-page">
+      <div class="container">
+        <div class="heading-row">
+          <div class="heading">
+            <span class="heading__en" aria-hidden="true">ROOMS</span>
+            <h1 class="heading__ja">客室</h1>
+          </div>
+          <div class="heading-row__side">
+            <p class="heading-row__text">家族や友人と一緒に過ごす、寛ぎのひととき。M HOTEL TOKYOでは、最大10名まで宿泊できる客室をご用意しています。</p>
+            <p class="rooms-rating"><span class="rooms-rating__star" aria-hidden="true">★</span>Airbnb評価 4.8以上<span class="rooms-rating__sep" aria-hidden="true">｜</span>全5室で700件以上のレビュー</p>
+          </div>
+        </div>
+
+        <p class="room-tabs__lead" id="room-tabs-lead">客室タイプをお選びください</p>
+        <div class="room-tabs" role="tablist" aria-labelledby="room-tabs-lead">
+          <button class="room-tabs__btn" id="tab-wa" type="button" role="tab" aria-selected="true" aria-controls="room-wa"><span class="room-tabs__text"><span class="room-tabs__name">和室</span><span class="room-tabs__nums">101・201・202</span></span><span class="room-tabs__icon" aria-hidden="true"></span></button>
+          <button class="room-tabs__btn" id="tab-yo" type="button" role="tab" aria-selected="false" aria-controls="room-yo" tabindex="-1"><span class="room-tabs__text"><span class="room-tabs__name">洋室</span><span class="room-tabs__nums">301・302</span></span><span class="room-tabs__icon" aria-hidden="true"></span></button>
+        </div>
+      </div>
+
+      <div class="room" id="room-wa" role="tabpanel" aria-labelledby="tab-wa">
+        <div class="room__text">
+          <h2 class="room__name">和室</h2>
+          <p class="room__en">10PEOPLE ROOM</p>
+          <dl class="room__spec">
+            <dt><svg class="room__spec-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="2.5"/><circle cx="5.5" cy="8" r="2"/><circle cx="18.5" cy="8" r="2"/><path d="M8 20v-5a4 4 0 0 1 8 0v5"/><path d="M3 18v-3a2.5 2.5 0 0 1 4-2.2"/><path d="M21 18v-3a2.5 2.5 0 0 0-4-2.2"/></svg>最大宿泊人数</dt><dd>10名</dd>
+            <dt><svg class="room__spec-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M5.5 20.5V3.5h8v17"/><path d="M13.5 5.5h5v15"/><circle cx="11" cy="12" r="0.9" fill="currentColor" stroke="none"/></svg>寝室</dt><dd>2室</dd>
+            <dt><svg class="room__spec-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6"/><path d="M3 14h18v5"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/></svg>寝具</dt><dd>ベッド2・布団2(3)</dd>
+            <dt><svg class="room__spec-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V8a4 4 0 0 1 8 0"/><path d="M9.5 8h7l-1.5 3h-4z"/><path d="M11 14v1.5M13.5 14v2.5M16 14v1.5"/></svg>シャワールーム</dt><dd>2室</dd>
+            <dt><svg class="room__spec-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h4.5v7.5H6z"/><path d="M4 11h16a7 7 0 0 1-7 7h-1v2.5H8v-4A6 6 0 0 1 4 11z"/></svg>トイレ</dt><dd>2室</dd>
+            <dt><svg class="room__spec-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>IN／OUT</dt><dd>15:00／11:00</dd>
+          </dl>
+          <p class="room__note">※寝具の( )内は、10名でご宿泊の場合の数です。</p>
+          <!-- 和室：101・201・202。部屋番号を押すと右の写真が切り替わり、予約ボタンの行き先も変わる。写真は data-photos に半角スペース区切りで並べる（空なら「写真準備中」）。data-amenities は下の設備の写真（キッチン・洗濯機・乾燥機・Wi-Fi の順） -->
+          <div class="room-book">
+            <p class="room-book__label">お部屋を選ぶ</p>
+            <ul class="room-book__list">
+              <li><button class="room-book__btn" type="button" aria-pressed="true" data-room="101" data-url="https://zh-t.airbnb.com/rooms/41975281" data-photos="img/rooms/101/101-1.jpg img/rooms/101/101-2.jpg img/rooms/101/101-3.jpg img/rooms/101/101-4.jpg img/rooms/101/101-5.jpg img/rooms/101/101-6.jpg img/rooms/101/101-7.jpg" data-amenities="img/rooms/101/101-8.jpg img/rooms/101/101-10.jpg img/rooms/101/101-9.jpg img/rooms/101/101-11.jpg">101</button></li>
+              <li><button class="room-book__btn" type="button" aria-pressed="false" data-room="201" data-url="https://zh-t.airbnb.com/rooms/41975707" data-photos="img/rooms/201/201-1.jpg img/rooms/201/201-2.jpg img/rooms/201/201-3.jpg img/rooms/201/201-4.jpg img/rooms/201/201-5.jpg img/rooms/201/201-6.jpg img/rooms/201/201-7.jpg" data-amenities="img/rooms/201/201-8.jpg img/rooms/201/201-10.jpg img/rooms/201/201-9.jpg img/rooms/201/201-11.jpg">201</button></li>
+              <li><button class="room-book__btn" type="button" aria-pressed="false" data-room="202" data-url="https://zh-t.airbnb.com/rooms/42006138" data-photos="img/rooms/202/202-1.jpg img/rooms/202/202-2.jpg img/rooms/202/202-3.jpg img/rooms/202/202-4.jpg img/rooms/202/202-5.jpg img/rooms/202/202-6.jpg img/rooms/202/202-7.jpg" data-amenities="img/rooms/202/202-8.jpg img/rooms/202/202-9.jpg img/rooms/202/202-10.jpg img/rooms/202/202-11.jpg">202</button></li>
+            </ul>
+            <a class="room-book__reserve" href="https://zh-t.airbnb.com/rooms/41975281" target="_blank" rel="noopener"><span class="room-book__reserve-num">101</span><span class="room-book__reserve-label">Airbnbで予約する</span><img src="img/icons/external.svg" alt="" width="18" height="18"></a>
+            <a class="room-book__all" href="https://zh-t.airbnb.com/users/profile/1487950343495302434" target="_blank" rel="noopener">すべてのお部屋を見る</a>
+          </div>
+        </div>
+        <div class="room__media">
+          <div class="slider" aria-roledescription="carousel" aria-label="和室の写真">
+            <!-- 写真は上の部屋番号ボタンの data-photos から script.js が入れる -->
+            <ul class="slider__track"></ul>
+            <p class="slider__empty" hidden>写真準備中</p>
+            <div class="slider__dots"></div>
+          </div>
+          <button class="room__arrow chevron-btn chevron-btn--prev" type="button" aria-label="前の写真" data-slide-dir="-1"></button>
+          <button class="room__arrow chevron-btn chevron-btn--next" type="button" aria-label="次の写真" data-slide-dir="1"></button>
+        </div>
+      </div>
+
+      <div class="room" id="room-yo" role="tabpanel" aria-labelledby="tab-yo" hidden>
+        <div class="room__text">
+          <h2 class="room__name">洋室</h2>
+          <p class="room__en">10PEOPLE ROOM</p>
+          <dl class="room__spec">
+            <dt><svg class="room__spec-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="2.5"/><circle cx="5.5" cy="8" r="2"/><circle cx="18.5" cy="8" r="2"/><path d="M8 20v-5a4 4 0 0 1 8 0v5"/><path d="M3 18v-3a2.5 2.5 0 0 1 4-2.2"/><path d="M21 18v-3a2.5 2.5 0 0 0-4-2.2"/></svg>最大宿泊人数</dt><dd>10名</dd>
+            <dt><svg class="room__spec-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M5.5 20.5V3.5h8v17"/><path d="M13.5 5.5h5v15"/><circle cx="11" cy="12" r="0.9" fill="currentColor" stroke="none"/></svg>寝室</dt><dd>2室</dd>
+            <dt><svg class="room__spec-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6"/><path d="M3 14h18v5"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/></svg>寝具</dt><dd><span data-bedding="301"><span class="room__bed">ベッド4</span><span class="room__bed">ソファベッド(1)</span></span><span data-bedding="302" hidden>ベッド4・布団(1)</span></dd>
+            <dt><svg class="room__spec-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V8a4 4 0 0 1 8 0"/><path d="M9.5 8h7l-1.5 3h-4z"/><path d="M11 14v1.5M13.5 14v2.5M16 14v1.5"/></svg>シャワールーム</dt><dd>2室</dd>
+            <dt><svg class="room__spec-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h4.5v7.5H6z"/><path d="M4 11h16a7 7 0 0 1-7 7h-1v2.5H8v-4A6 6 0 0 1 4 11z"/></svg>トイレ</dt><dd>2室</dd>
+            <dt><svg class="room__spec-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>IN／OUT</dt><dd>15:00／11:00</dd>
+          </dl>
+          <p class="room__note">※寝具の( )内は、10名でご宿泊の場合の数です。</p>
+          <!-- 洋室：301・302。部屋番号を押すと右の写真が切り替わり、予約ボタンの行き先も変わる。写真は data-photos に半角スペース区切りで並べる（空なら「写真準備中」）。data-amenities は下の設備の写真（キッチン・洗濯機・乾燥機・Wi-Fi の順） -->
+          <div class="room-book">
+            <p class="room-book__label">お部屋を選ぶ</p>
+            <ul class="room-book__list">
+              <li><button class="room-book__btn" type="button" aria-pressed="true" data-room="301" data-url="https://zh-t.airbnb.com/rooms/42006752" data-photos="img/rooms/301/301-1.jpg img/rooms/301/301-2.jpg img/rooms/301/301-3.jpg img/rooms/301/301-4.jpg img/rooms/301/301-5.jpg img/rooms/301/301-6.jpg img/rooms/301/301-7.jpg" data-amenities="img/rooms/301/301-8.jpg img/rooms/301/301-10.jpg img/rooms/301/301-9.jpg img/rooms/301/301-11.jpg">301</button></li>
+              <li><button class="room-book__btn" type="button" aria-pressed="false" data-room="302" data-url="https://zh-t.airbnb.com/rooms/42006389" data-photos="img/rooms/302/302-1.jpg img/rooms/302/302-2.jpg img/rooms/302/302-3.jpg img/rooms/302/302-4.jpg img/rooms/302/302-5.jpg img/rooms/302/302-6.jpg img/rooms/302/302-7.jpg" data-amenities="img/rooms/302/302-8.jpg img/rooms/302/302-10.jpg img/rooms/302/302-9.jpg img/rooms/302/302-11.jpg">302</button></li>
+            </ul>
+            <a class="room-book__reserve" href="https://zh-t.airbnb.com/rooms/42006752" target="_blank" rel="noopener"><span class="room-book__reserve-num">301</span><span class="room-book__reserve-label">Airbnbで予約する</span><img src="img/icons/external.svg" alt="" width="18" height="18"></a>
+            <a class="room-book__all" href="https://zh-t.airbnb.com/users/profile/1487950343495302434" target="_blank" rel="noopener">すべてのお部屋を見る</a>
+          </div>
+        </div>
+        <div class="room__media">
+          <div class="slider" aria-roledescription="carousel" aria-label="洋室の写真">
+            <!-- 写真は上の部屋番号ボタンの data-photos から script.js が入れる -->
+            <ul class="slider__track"></ul>
+            <p class="slider__empty" hidden>写真準備中</p>
+            <div class="slider__dots"></div>
+          </div>
+          <button class="room__arrow chevron-btn chevron-btn--prev" type="button" aria-label="前の写真" data-slide-dir="-1"></button>
+          <button class="room__arrow chevron-btn chevron-btn--next" type="button" aria-label="次の写真" data-slide-dir="1"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 設備・アメニティ ========== -->
+    <section class="access__section amenities">
+      <div class="container">
+        <div class="heading-row">
+          <div class="heading">
+            <span class="heading__en" aria-hidden="true">AMENITIES</span>
+            <h2 class="heading__ja">設備・アメニティ</h2>
+          </div>
+          <p class="heading-row__text">キッチンや洗濯機、乾燥機など、旅先での生活を支える設備をそろえています。Wi-Fiもご利用いただけます。</p>
+        </div>
+
+        <div class="amenities__body">
+          <div class="slider amenities__slider" id="amenities-slider" aria-roledescription="carousel" aria-label="設備・アメニティの写真">
+            <!-- 写真は上で選んだ部屋番号の data-amenities に切り替わる（下のアイコンと同じ順番：キッチン・洗濯機・乾燥機・Wi-Fi） -->
+            <ul class="slider__track">
+              <li class="slider__slide"><div class="photo"><img src="img/rooms/201/201-8.jpg" alt="キッチン" loading="lazy" decoding="async"></div></li>
+              <li class="slider__slide"><div class="photo"><img src="img/rooms/201/201-10.jpg" alt="洗濯機" loading="lazy" decoding="async"></div></li>
+              <li class="slider__slide"><div class="photo"><img src="img/rooms/201/201-9.jpg" alt="乾燥機" loading="lazy" decoding="async"></div></li>
+              <li class="slider__slide"><div class="photo photo--whole"><img src="img/rooms/201/201-11.jpg" alt="Wi-Fi" loading="lazy" decoding="async"></div></li>
+            </ul>
+            <p class="slider__empty" hidden>写真準備中</p>
+            <div class="slider__dots">
+              <button class="slider__dot" type="button" aria-label="キッチンの写真" aria-current="true"></button>
+              <button class="slider__dot" type="button" aria-label="洗濯機の写真" aria-current="false"></button>
+              <button class="slider__dot" type="button" aria-label="乾燥機の写真" aria-current="false"></button>
+              <button class="slider__dot" type="button" aria-label="Wi-Fiの写真" aria-current="false"></button>
+            </div>
+          </div>
+
+          <ul class="amenities__list">
+            <li><button class="amenities__item" type="button" data-slide="0" aria-controls="amenities-slider" aria-pressed="true"><img src="img/icons/pot.svg" alt="" width="50" height="50">キッチン</button></li>
+            <li><button class="amenities__item" type="button" data-slide="1" aria-controls="amenities-slider" aria-pressed="false"><svg viewBox="0 0 50 50" aria-hidden="true"><rect x="9" y="5" width="32" height="40" rx="3"/><path d="M9 14h32"/><circle cx="25" cy="29" r="9"/><path d="M14 9.5h4"/></svg>洗濯機</button></li>
+            <li><button class="amenities__item" type="button" data-slide="2" aria-controls="amenities-slider" aria-pressed="false"><svg viewBox="0 0 50 50" aria-hidden="true"><rect x="9" y="5" width="32" height="40" rx="3"/><path d="M9 14h32"/><circle cx="25" cy="29" r="9"/><path d="M21 26c2-2 3 2 5 0s3 2 5 0M19 32c2-2 3 2 5 0s3 2 5 0"/></svg>乾燥機</button></li>
+            <li><button class="amenities__item" type="button" data-slide="3" aria-controls="amenities-slider" aria-pressed="false"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M6 19a27 27 0 0 1 38 0M12 26a18 18 0 0 1 26 0M18 33a9 9 0 0 1 14 0"/><circle cx="25" cy="39" r="2.5" fill="currentColor"/></svg>Wi-Fi</button></li>
+          </ul>
+        </div>
+        <p class="amenities__more">このほか、エレベーター、50インチテレビ（Netflix・YouTube）、炊飯器、電子レンジ、冷蔵庫、ドライヤー、アイロンなどもご用意しています。</p>
+      </div>
+    </section>
+
+    <!-- ========== RESERVATION ========== -->
+    <section class="reservation" id="reservation">
+      <div class="photo reservation__photo"><img src="img/common/reservation.jpg" alt="" width="1440" height="959" loading="lazy" decoding="async"></div>
+      <div class="reservation__inner">
+        <p class="reservation__en">RESERVATION</p>
+        <h2 class="reservation__title">大久保の街で、楽しむ。</h2>
+        <p class="reservation__sub">家族や友人と過ごす、東京でのひととき。</p>
+        <!-- 予約サイトのURLを入れる -->
+        <a class="reservation__btn" href="https://zh-t.airbnb.com/users/profile/1487950343495302434?previous_page_name=PdpHomeMarketplace" target="_blank" rel="noopener">
+          <svg class="reservation__calendar" viewBox="0 0 28 28" aria-hidden="true">
+            <path d="M1.5 4.5h25v21h-25zM1.5 9.5h25M7.5 1v6M14 1v6M20.5 1v6"/>
+            <path stroke-dasharray="2 3" d="M6.5 13.5h16M6.5 17.5h16M6.5 21.5h16"/>
+          </svg>
+          宿泊予約はこちら
+          <img src="img/icons/external.svg" alt="" width="32" height="32">
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== フッター ========== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__top">
+        <a class="footer__logo" href="index.html"><img src="img/common/logo.png" alt="M HOTEL TOKYO" width="165" height="110"></a>
+        <ul class="footer__list">
+          <li><a href="index.html"><svg class="footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h4.5v-4.5a2 2 0 0 1 4 0V20h4.5V9.5"/></svg>トップ</a></li>
+          <li><a href="rooms.html"><svg class="footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M5.5 20.5V3.5h8v17"/><path d="M13.5 5.5h5v15"/><circle cx="11" cy="12" r="0.9" fill="currentColor" stroke="none"/></svg>客室紹介</a></li>
+          <li><a href="access.html"><svg class="footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg>アクセス</a></li>
+          <li><a href="faq.html"><svg class="footer__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.8" r="0.9" fill="currentColor" stroke="none"/></svg>F&amp;Q</a></li>
+        </ul>
+      </div>
+      <div class="footer__bottom">
+        <small>© M HOTEL TOKYO</small>
+        <a href="#">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
